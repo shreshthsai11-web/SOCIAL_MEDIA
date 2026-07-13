@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Profile</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<h1>My Profile</h1>
+
+<div id="profile"></div>
+
+<script>
+
+fetch("http://localhost:5000/api/users/profile",{
+
+headers:{
+
+Authorization:localStorage.getItem("token")
+
+}
+
+})
+
+.then(res=>res.json())
+
+.then(user=>{
+
+document.getElementById("profile").innerHTML=`
+
+<h2>${user.name}</h2>
+
+<p>${user.email}</p>
+
+<p>${user.bio}</p>
+
+`;
+
+});
+
+</script>
+
+</body>
+
+</html>
